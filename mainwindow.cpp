@@ -15,42 +15,42 @@ MainWindow::MainWindow(QWidget *parent)
     QGridLayout *gridLayout = new QGridLayout(home);
     QLabel *choiceGame = new QLabel("Choose game :", this);
 
-    xb1   = new QPushButton("Xenoblade 1", this);
-    xb1de = new QPushButton("Xenoblade 1 DE", this);
-    xb2   = new QPushButton("Xenoblade 2", this);
-    xb3   = new QPushButton("Xenoblade 3", this);
-    xbx   = new QPushButton("Xenoblade X", this);
-    xbxde = new QPushButton("Xenoblade X DE", this);
+    buttonXB1   = new QPushButton("Xenoblade 1", this);
+    buttonXB1DE = new QPushButton("Xenoblade 1 DE", this);
+    buttonXB2   = new QPushButton("Xenoblade 2", this);
+    buttonXB3   = new QPushButton("Xenoblade 3", this);
+    buttonXBX   = new QPushButton("Xenoblade X", this);
+    buttonXBXDE = new QPushButton("Xenoblade X DE", this);
 
-    connect(xb1,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb1");});
-    connect(xb1de, &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb1de");});
-    connect(xb2,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb2");});
-    connect(xb3,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb3");});
-    connect(xbx,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xbx");});
-    connect(xbxde, &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xbxde");});
+    connect(buttonXB1,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb1");});
+    connect(buttonXB1DE, &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb1de");});
+    connect(buttonXB2,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb2");});
+    connect(buttonXB3,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xb3");});
+    connect(buttonXBX,   &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xbx");});
+    connect(buttonXBXDE, &QPushButton::clicked, this, [this]{MainWindow::onHomeButtonClicked("xbxde");});
 
-    xb1   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    xb1de ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    xb2   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    xb3   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    xbx   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    xbxde ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    buttonXB1   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    buttonXB1DE ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    buttonXB2   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    buttonXB3   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    buttonXBX   ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    buttonXBXDE ->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     gridLayout->addWidget(choiceGame, 0, 0, 1, 2);
-    gridLayout->addWidget(xb1,        1, 0);
-    gridLayout->addWidget(xb1de,      1, 1);
-    gridLayout->addWidget(xb2,        2, 0);
-    gridLayout->addWidget(xb3,        2, 1);
-    gridLayout->addWidget(xbx,        3, 0);
-    gridLayout->addWidget(xbxde,      3, 1);
+    gridLayout->addWidget(buttonXB1,        1, 0);
+    gridLayout->addWidget(buttonXB1DE,      1, 1);
+    gridLayout->addWidget(buttonXB2,        2, 0);
+    gridLayout->addWidget(buttonXB3,        2, 1);
+    gridLayout->addWidget(buttonXBX,        3, 0);
+    gridLayout->addWidget(buttonXBXDE,      3, 1);
 
     stack->addWidget(home);
 
     QWidget *task = new QWidget();
     QGridLayout *taskGridLayout = new QGridLayout(task);
         // CSG mean Current Selected Game
-        CSGedit = new QLabel("Current selected game : ...", this);
-            taskGridLayout->addWidget(CSGedit, 0, 0);
+        buttonCSGedit = new QLabel("Current selected game : ...", this);
+            taskGridLayout->addWidget(buttonCSGedit, 0, 0);
 
         QPushButton *backToGameList = new QPushButton("Back");
             backToGameList->setMaximumWidth(60);
@@ -67,100 +67,99 @@ MainWindow::MainWindow(QWidget *parent)
             taskGridLayout->addWidget(choiceTask, 1, 0);
 
         QLabel *archive = new QLabel("Archive", this);
-            ExtractArchive = new QPushButton("Extract Archive", this);
-            connect(ExtractArchive, &QPushButton::clicked, this, [this]()
+            buttonExtractArchive = new QPushButton("Extract Archive", this);
+            connect(buttonExtractArchive, &QPushButton::clicked, this, [this]()
             {
                 commandTask = "ExtractArchive";
                 ExtractArchiveDialog();
             });
 
-            ReplaceArchive = new QPushButton("Replace Archive", this);
-            connect(ReplaceArchive, &QPushButton::clicked, this, [this]()
+            buttonReplaceArchive = new QPushButton("Replace Archive", this);
+            connect(buttonReplaceArchive, &QPushButton::clicked, this, [this]()
             {
                 //QMessageBox::information(this, "WIP", "This task isn't implemented yet.");
                 commandTask = "ReplaceArchive";
                 ReplaceArchiveDialog();
             });
 
-            ExtractArchive->setMinimumWidth(200);
-            ReplaceArchive->setMinimumWidth(200);
+            buttonExtractArchive->setMinimumWidth(200);
+            buttonReplaceArchive->setMinimumWidth(200);
 
         taskGridLayout->addWidget(archive, 2, 0);
-            taskGridLayout->addWidget(ExtractArchive, 3, 0);
-            taskGridLayout->addWidget(ReplaceArchive, 4, 0);
+            taskGridLayout->addWidget(buttonExtractArchive, 3, 0);
+            taskGridLayout->addWidget(buttonReplaceArchive, 4, 0);
 
         QLabel *bdat = new QLabel("BDAT", this);
-            DecryptBdat = new QPushButton("Decrypt Bdat", this);
-            connect(DecryptBdat, &QPushButton::clicked, this, [this]()
+            buttonDecryptBdat = new QPushButton("Decrypt Bdat", this);
+            connect(buttonDecryptBdat, &QPushButton::clicked, this, [this]()
             {
                 commandTask = "DecryptBdat";
                 DecryptBdatDialog();
             });
 
-            BdatCodeGen = new QPushButton("Bdat code generator", this);
+            buttonBdatCodeGen = new QPushButton("Bdat code generator", this);
 
-            Bdat2Html = new QPushButton("Bdat to HTML", this);
+            buttonBdat2Html = new QPushButton("Bdat to HTML", this);
 
-            Bdat2Json = new QPushButton("Bdat to JSON", this);
+            buttonBdat2Json = new QPushButton("Bdat to JSON", this);
 
-            Bdat2Psql = new QPushButton("Bdat to PSQL", this);
+            buttonBdat2Psql = new QPushButton("Bdat to PSQL", this);
 
-            GenerateData = new QPushButton("Generate Data", this);
+            buttonGenerateData = new QPushButton("Generate Data", this);
 
             taskGridLayout ->addWidget(bdat,         2, 1);
-            taskGridLayout ->addWidget(DecryptBdat,  3, 1);
-            taskGridLayout ->addWidget(BdatCodeGen,  4, 1);
-            taskGridLayout ->addWidget(Bdat2Html,    5, 1);
-            taskGridLayout ->addWidget(Bdat2Json,    6, 1);
-            taskGridLayout ->addWidget(Bdat2Psql,    7, 1);
-            taskGridLayout ->addWidget(GenerateData, 8, 1);
+            taskGridLayout ->addWidget(buttonDecryptBdat,  3, 1);
+            taskGridLayout ->addWidget(buttonBdatCodeGen,  4, 1);
+            taskGridLayout ->addWidget(buttonBdat2Html,    5, 1);
+            taskGridLayout ->addWidget(buttonBdat2Json,    6, 1);
+            taskGridLayout ->addWidget(buttonBdat2Psql,    7, 1);
+            taskGridLayout ->addWidget(buttonGenerateData, 8, 1);
 
-            DecryptBdat    ->setMinimumWidth(200);
-            BdatCodeGen    ->setMinimumWidth(200);
-            Bdat2Html      ->setMinimumWidth(200);
-            Bdat2Json      ->setMinimumWidth(200);
-            Bdat2Psql      ->setMinimumWidth(200);
-            GenerateData   ->setMinimumWidth(200);
+            buttonDecryptBdat    ->setMinimumWidth(200);
+            buttonBdatCodeGen    ->setMinimumWidth(200);
+            buttonBdat2Html      ->setMinimumWidth(200);
+            buttonBdat2Json      ->setMinimumWidth(200);
+            buttonBdat2Psql      ->setMinimumWidth(200);
+            buttonGenerateData   ->setMinimumWidth(200);
 
         QLabel *other = new QLabel("Other", this);
-            DescrambleScript = new QPushButton("Descramble Script", this);
+            buttonDescrambleScript = new QPushButton("Descramble Script", this);
+            buttonExtractWilay = new QPushButton("Extract Wilay", this);
 
-            ExtractWilay = new QPushButton("Extract Wilay", this);
-
-            DescrambleScript->setMinimumWidth(200);
-            ExtractWilay->setMinimumWidth(200);
+            buttonDescrambleScript->setMinimumWidth(200);
+            buttonExtractWilay->setMinimumWidth(200);
 
         taskGridLayout->addWidget(other, 2, 2);
-            taskGridLayout->addWidget(DescrambleScript, 3, 2);
-            taskGridLayout->addWidget(ExtractWilay, 4, 2);
+            taskGridLayout->addWidget(buttonDescrambleScript, 3, 2);
+            taskGridLayout->addWidget(buttonExtractWilay, 4, 2);
 
         QLabel *xb2only = new QLabel("Xenoblade 2 only", this);
-            CreateBlade= new QPushButton("Create Blade", this);
-                CreateBlade->setEnabled(false);
+            buttonCreateBlade= new QPushButton("Create Blade", this);
+                buttonCreateBlade->setEnabled(false);
 
-            ReadSave = new QPushButton("Read Save", this);
-                ReadSave->setEnabled(false);
+            buttonReadSave = new QPushButton("Read Save", this);
+                buttonReadSave->setEnabled(false);
 
-            DecompressIraSave  = new QPushButton("Decompress Ira Save", this);
-                DecompressIraSave->setEnabled(false);
+            buttonDecompressIraSave  = new QPushButton("Decompress Ira Save", this);
+                buttonDecompressIraSave->setEnabled(false);
 
         taskGridLayout->addWidget(xb2only, 2, 3);
-            taskGridLayout->addWidget(CreateBlade, 3, 3);
-            taskGridLayout->addWidget(ReadSave, 4, 3);
-            taskGridLayout->addWidget(DecompressIraSave, 5, 3);
+            taskGridLayout->addWidget(buttonCreateBlade, 3, 3);
+            taskGridLayout->addWidget(buttonReadSave, 4, 3);
+            taskGridLayout->addWidget(buttonDecompressIraSave, 5, 3);
 
-            CreateBlade->setMinimumWidth(200);
-            ReadSave->setMinimumWidth(200);
-            DecompressIraSave->setMinimumWidth(200);
+            buttonCreateBlade->setMinimumWidth(200);
+            buttonReadSave->setMinimumWidth(200);
+            buttonDecompressIraSave->setMinimumWidth(200);
 
         QLabel *xb1DEonly = new QLabel("Xenoblade DE only", this);
-            GenerateDropTables = new QPushButton("Generate Drop Tables", this);
-                GenerateDropTables->setEnabled(false);
+            buttonGenerateDropTables = new QPushButton("Generate Drop Tables", this);
+                buttonGenerateDropTables->setEnabled(false);
 
-            GenerateDropTables->setMinimumWidth(200);
+            buttonGenerateDropTables->setMinimumWidth(200);
 
         taskGridLayout->addWidget(xb1DEonly, 2, 4);
-            taskGridLayout->addWidget(GenerateDropTables, 3, 4);
+            taskGridLayout->addWidget(buttonGenerateDropTables, 3, 4);
 
         archive->setFont(italic);
         bdat->setFont(italic);
@@ -183,100 +182,99 @@ void MainWindow::onHomeButtonClicked(QString commandGame)
 {
     if (commandGame == "xb1") {
         // Nothing to activate currently, as far as idk which task is doable
-        ExtractArchive->setEnabled(false);
-        ReplaceArchive->setEnabled(false);
+        buttonExtractArchive->setEnabled(false);
+        buttonReplaceArchive->setEnabled(false);
 
-        DescrambleScript->setEnabled(false);
-        ExtractWilay->setEnabled(false);
+        buttonDescrambleScript->setEnabled(false);
+        buttonExtractWilay->setEnabled(false);
 
-        CreateBlade->setEnabled(false);
-        ReadSave->setEnabled(false);
-        DecompressIraSave->setEnabled(false);
+        buttonCreateBlade->setEnabled(false);
+        buttonReadSave->setEnabled(false);
+        buttonDecompressIraSave->setEnabled(false);
 
-        GenerateDropTables->setEnabled(false);
+        buttonGenerateDropTables->setEnabled(false);
     }
     else if (commandGame == "xb1de") {
-        ExtractArchive->setEnabled(false);
-        ReplaceArchive->setEnabled(false);
+        buttonExtractArchive->setEnabled(false);
+        buttonReplaceArchive->setEnabled(false);
 
-        DescrambleScript->setEnabled(false);
-        ExtractWilay->setEnabled(false);
+        buttonDescrambleScript->setEnabled(false);
+        buttonExtractWilay->setEnabled(false);
 
-        CreateBlade->setEnabled(false);
-        ReadSave->setEnabled(false);
-        DecompressIraSave->setEnabled(false);
+        buttonCreateBlade->setEnabled(false);
+        buttonReadSave->setEnabled(false);
+        buttonDecompressIraSave->setEnabled(false);
 
-        GenerateDropTables->setEnabled(true);
+        buttonGenerateDropTables->setEnabled(true);
     }
     else if (commandGame == "xb2") {
         archiveName = "bf2";
-        ExtractArchive->setEnabled(true);
-        ReplaceArchive->setEnabled(true);
+        buttonExtractArchive->setEnabled(true);
+        buttonReplaceArchive->setEnabled(true);
 
-        DescrambleScript->setEnabled(false);
-        ExtractWilay->setEnabled(false);
+        buttonDescrambleScript->setEnabled(false);
+        buttonExtractWilay->setEnabled(false);
 
-        CreateBlade->setEnabled(true);
-        ReadSave->setEnabled(true);
-        DecompressIraSave->setEnabled(true);
+        buttonCreateBlade->setEnabled(true);
+        buttonReadSave->setEnabled(true);
+        buttonDecompressIraSave->setEnabled(true);
 
-        GenerateDropTables->setEnabled(false);
+        buttonGenerateDropTables->setEnabled(false);
     }
     else if (commandGame == "xb3") {
         archiveName = "bf3";
-        ExtractArchive->setEnabled(true);
-        ReplaceArchive->setEnabled(true);
+        buttonExtractArchive->setEnabled(true);
+        buttonReplaceArchive->setEnabled(true);
 
-        DescrambleScript->setEnabled(false);
-        ExtractWilay->setEnabled(false);
+        buttonDescrambleScript->setEnabled(false);
+        buttonExtractWilay->setEnabled(false);
 
-        CreateBlade->setEnabled(false);
-        ReadSave->setEnabled(false);
-        DecompressIraSave->setEnabled(false);
+        buttonCreateBlade->setEnabled(false);
+        buttonReadSave->setEnabled(false);
+        buttonDecompressIraSave->setEnabled(false);
 
-        GenerateDropTables->setEnabled(false);
+        buttonGenerateDropTables->setEnabled(false);
     }
     else if (commandGame == "xbx") {
-        ExtractArchive->setEnabled(false);
-        ReplaceArchive->setEnabled(false);
+        buttonExtractArchive->setEnabled(false);
+        buttonReplaceArchive->setEnabled(false);
 
-        DescrambleScript->setEnabled(false);
-        ExtractWilay->setEnabled(false);
+        buttonDescrambleScript->setEnabled(false);
+        buttonExtractWilay->setEnabled(false);
 
-        CreateBlade->setEnabled(false);
-        ReadSave->setEnabled(false);
-        DecompressIraSave->setEnabled(false);
+        buttonCreateBlade->setEnabled(false);
+        buttonReadSave->setEnabled(false);
+        buttonDecompressIraSave->setEnabled(false);
 
-        GenerateDropTables->setEnabled(false);
+        buttonGenerateDropTables->setEnabled(false);
     }
     else if (commandGame == "xbxde") {
         archiveName = "sts";
-        ExtractArchive->setEnabled(true);
-        ReplaceArchive->setEnabled(true);
+        buttonExtractArchive->setEnabled(true);
+        buttonReplaceArchive->setEnabled(true);
 
-        DescrambleScript->setEnabled(false);
-        ExtractWilay->setEnabled(false);
+        buttonDescrambleScript->setEnabled(false);
+        buttonExtractWilay->setEnabled(false);
 
-        CreateBlade->setEnabled(false);
-        ReadSave->setEnabled(false);
-        DecompressIraSave->setEnabled(false);
+        buttonCreateBlade->setEnabled(false);
+        buttonReadSave->setEnabled(false);
+        buttonDecompressIraSave->setEnabled(false);
 
-        GenerateDropTables->setEnabled(false);
+        buttonGenerateDropTables->setEnabled(false);
     }
     else {
-        // crash the software
+        // must crash the software
     }
 
-    DecryptBdat->setEnabled(true);
-    BdatCodeGen->setEnabled(true);
-    Bdat2Html->setEnabled(true);
-    Bdat2Json->setEnabled(true);
-    Bdat2Psql->setEnabled(true);
-    GenerateData->setEnabled(true);
+    buttonDecryptBdat->setEnabled(true);
+    buttonBdatCodeGen->setEnabled(true);
+    buttonBdat2Html->setEnabled(true);
+    buttonBdat2Json->setEnabled(true);
+    buttonBdat2Psql->setEnabled(true);
+    buttonGenerateData->setEnabled(true);
 
-    CSGedit->setText("Current selected game : " + commandGame);
+    buttonCSGedit->setText("Current selected game : " + commandGame);
     stack->setCurrentIndex(1);
-    qDebug() << commandGame;
 }
 
 void MainWindow::ExtractArchiveDialog()
