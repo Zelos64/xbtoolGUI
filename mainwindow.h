@@ -29,7 +29,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 private slots:
-    void onHomeButtonClicked(QString);
+    // void onHomeButtonClicked(QString);
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
@@ -46,36 +46,26 @@ public:
 
     QString currentExplorerFolder;
 
-    QFont bold;
-    QFont italic;
-    QFont bolditalic;
-
 private:
     QWidget *centralWidget;
     QStackedWidget *stack;
-    void ExtractArchiveDialog();
+    // void ExtractArchiveDialog();
     void ReplaceArchiveDialog();
     void DecryptBdatDialog();
-    QPushButton *buttonXB1;
-    QPushButton *buttonXB1DE;
-    QPushButton *buttonXB2;
-    QPushButton *buttonXB3;
-    QPushButton *buttonXBX;
-    QPushButton *buttonXBXDE;
-    QLabel      *buttonCSGedit;
-    QPushButton *buttonExtractArchive;
-    QPushButton *buttonReplaceArchive;
-    QPushButton *buttonDecryptBdat;
-    QPushButton *buttonBdatCodeGen;
-    QPushButton *buttonBdat2Html;
-    QPushButton *buttonBdat2Json;
-    QPushButton *buttonBdat2Psql;
-    QPushButton *buttonGenerateData;
-    QPushButton *buttonDescrambleScript;
-    QPushButton *buttonExtractWilay;
-    QPushButton *buttonCreateBlade;
-    QPushButton *buttonReadSave;
-    QPushButton *buttonDecompressIraSave;
-    QPushButton *buttonGenerateDropTables;
+    // QLabel *CSGedit;
+    // QPushButton *buttonExtractArchive;
+    // QPushButton *buttonReplaceArchive;
+    // QPushButton *buttonDecryptBdat;
+    // QPushButton *buttonBdatCodeGen;
+    // QPushButton *buttonBdat2Html;
+    // QPushButton *buttonBdat2Json;
+    // QPushButton *buttonBdat2Psql;
+    // QPushButton *buttonGenerateData;
+    // QPushButton *buttonDescrambleScript;
+    // QPushButton *buttonExtractWilay;
+    // QPushButton *buttonCreateBlade;
+    // QPushButton *buttonReadSave;
+    // QPushButton *buttonDecompressIraSave;
+    // QPushButton *buttonGenerateDropTables;
 };
 #endif

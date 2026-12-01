@@ -1,7 +1,4 @@
 #include "findarchive.h"
-
-findArchive::findArchive() {}
-#include "findarchive.h"
 #include <QWidget>
 #include <QLineEdit>
 #include <QFileDialog>
@@ -9,6 +6,8 @@ findArchive::findArchive() {}
 #include <QStandardPaths>
 #include <QFileInfo>
 #include <QDir>
+
+FindArchive::FindArchive() {}
 
 namespace FileUtils
 {

@@ -3,10 +3,10 @@
 
 #include <QString>
 
-class findArchive
+class FindArchive
 {
 public:
-    findArchive();
+    FindArchive();
 };
 
 class QWidget;
