@@ -23,15 +23,17 @@
 #include <QScrollBar>
 #include <QScreen>
 #include <QStackedWidget>
+#include "appstate.h"
 
 class HomeWidget : public QWidget
 {
     Q_OBJECT
 
 public:
-    HomeWidget(QStackedWidget *stackWidget, QWidget *parent = nullptr);
+    HomeWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent = nullptr);
 
 private:
+    AppState *m_state;
     QStackedWidget *stack;
     QPushButton *buttonXB1;
     QPushButton *buttonXB1DE;
@@ -39,6 +41,9 @@ private:
     QPushButton *buttonXB3;
     QPushButton *buttonXBX;
     QPushButton *buttonXBXDE;
+
+private slots:
+    // void onHomeButtonClicked(QString);
 };
 
 #endif // HOMEWIDGET_H

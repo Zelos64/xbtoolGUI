@@ -7,120 +7,18 @@ MainWindow::MainWindow(QWidget *parent)
     centralWidget(new QWidget(this))
 {
     stack = new QStackedWidget(centralWidget);
-
-    HomeWidget *homewidget = new HomeWidget(stack, this);
+    HomeWidget *homewidget = new HomeWidget(&m_state, stack, this);
+    TaskWidget *taskwidget = new TaskWidget(&m_state, stack, this);
     stack->addWidget(homewidget);
-
-    TaskWidget *taskwidget = new TaskWidget(stack, this);
     stack->addWidget(taskwidget);
-
-    stack->setCurrentIndex(1);
+    stack->setCurrentIndex(0);
     setCentralWidget(stack);
-    // resize(sizeHint()); will replace the line below when the layout task will be correctly defined
+    // resize(sizeHint()); replace the line below with this one when the layout task will be correctly defined
     setFixedSize(sizeHint());
     QScreen *screen = QGuiApplication::primaryScreen();
     QRect screenRect = screen->availableGeometry();
     this->move(screenRect.center() - this->rect().center());
 }
-
-// void MainWindow::onHomeButtonClicked(QString commandGame)
-// {
-//     if (commandGame == "xb1") {
-//         // Nothing to activate currently, as far as idk which task is doable
-//         buttonExtractArchive->setEnabled(false);
-//         buttonReplaceArchive->setEnabled(false);
-
-//         buttonDescrambleScript->setEnabled(false);
-//         buttonExtractWilay->setEnabled(false);
-
-//         buttonCreateBlade->setEnabled(false);
-//         buttonReadSave->setEnabled(false);
-//         buttonDecompressIraSave->setEnabled(false);
-
-//         buttonGenerateDropTables->setEnabled(false);
-//     }
-//     else if (commandGame == "xb1de") {
-//         buttonExtractArchive->setEnabled(false);
-//         buttonReplaceArchive->setEnabled(false);
-
-//         buttonDescrambleScript->setEnabled(false);
-//         buttonExtractWilay->setEnabled(false);
-
-//         buttonCreateBlade->setEnabled(false);
-//         buttonReadSave->setEnabled(false);
-//         buttonDecompressIraSave->setEnabled(false);
-
-//         buttonGenerateDropTables->setEnabled(true);
-//     }
-//     else if (commandGame == "xb2") {
-//         archiveName = "bf2";
-//         buttonExtractArchive->setEnabled(true);
-//         buttonReplaceArchive->setEnabled(true);
-
-//         buttonDescrambleScript->setEnabled(false);
-//         buttonExtractWilay->setEnabled(false);
-
-//         buttonCreateBlade->setEnabled(true);
-//         buttonReadSave->setEnabled(true);
-//         buttonDecompressIraSave->setEnabled(true);
-
-//         buttonGenerateDropTables->setEnabled(false);
-//     }
-//     else if (commandGame == "xb3") {
-//         archiveName = "bf3";
-//         buttonExtractArchive->setEnabled(true);
-//         buttonReplaceArchive->setEnabled(true);
-
-//         buttonDescrambleScript->setEnabled(false);
-//         buttonExtractWilay->setEnabled(false);
-
-//         buttonCreateBlade->setEnabled(false);
-//         buttonReadSave->setEnabled(false);
-//         buttonDecompressIraSave->setEnabled(false);
-
-//         buttonGenerateDropTables->setEnabled(false);
-//     }
-//     else if (commandGame == "xbx") {
-//         buttonExtractArchive->setEnabled(false);
-//         buttonReplaceArchive->setEnabled(false);
-
-//         buttonDescrambleScript->setEnabled(false);
-//         buttonExtractWilay->setEnabled(false);
-
-//         buttonCreateBlade->setEnabled(false);
-//         buttonReadSave->setEnabled(false);
-//         buttonDecompressIraSave->setEnabled(false);
-
-//         buttonGenerateDropTables->setEnabled(false);
-//     }
-//     else if (commandGame == "xbxde") {
-//         archiveName = "sts";
-//         buttonExtractArchive->setEnabled(true);
-//         buttonReplaceArchive->setEnabled(true);
-
-//         buttonDescrambleScript->setEnabled(false);
-//         buttonExtractWilay->setEnabled(false);
-
-//         buttonCreateBlade->setEnabled(false);
-//         buttonReadSave->setEnabled(false);
-//         buttonDecompressIraSave->setEnabled(false);
-
-//         buttonGenerateDropTables->setEnabled(false);
-//     }
-//     else {
-//         // must crash the software
-//     }
-
-//     buttonDecryptBdat->setEnabled(true);
-//     buttonBdatCodeGen->setEnabled(true);
-//     buttonBdat2Html->setEnabled(true);
-//     buttonBdat2Json->setEnabled(true);
-//     buttonBdat2Psql->setEnabled(true);
-//     buttonGenerateData->setEnabled(true);
-
-//     CSGedit->setText("Current selected game : " + commandGame);
-//     stack->setCurrentIndex(1);
-// }
 
 //void MainWindow::ExtractArchiveDialog()
 // {

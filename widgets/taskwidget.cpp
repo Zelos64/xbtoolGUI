@@ -1,15 +1,13 @@
 #include "taskwidget.h"
 
-// TaskWidget::TaskWidget()
-TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
-    : QWidget(parent), stack(stackWidget)
+TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent)
+    : QWidget(parent), m_state(state), stack(stackWidget)
 {
     bold.setBold(true);
     italic.setItalic(true);
     bolditalic.setBold(true);
     bolditalic.setItalic(true);
 
-    // QWidget *task = new QWidget();
     QGridLayout *taskGridLayout = new QGridLayout(this);
     // CSG mean Current Selected Game
     CSGedit = new QLabel("Current selected game : ...", this);
@@ -19,8 +17,8 @@ TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
     backToGameList->setMaximumWidth(60);
     connect(backToGameList, &QPushButton::clicked, this, [this]()
     {
-        commandGame = "";
-        archiveName = "";
+        m_state->commandGame = "";
+        m_state->archiveName = "";
         stack->setCurrentIndex(0);
     });
     taskGridLayout->addWidget(backToGameList, 0, 1, 2, 1);
@@ -32,18 +30,18 @@ TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
     QLabel *archive = new QLabel("Archive", this);
     buttonExtractArchive = new QPushButton("Extract Archive", this);
     connect(buttonExtractArchive, &QPushButton::clicked, this, [this]()
-            {
-                commandTask = "ExtractArchive";
-                // ExtractArchiveDialog();
-            });
+    {
+        m_state->commandTask = "ExtractArchive";
+        // ExtractArchiveDialog();
+    });
 
     buttonReplaceArchive = new QPushButton("Replace Archive", this);
     connect(buttonReplaceArchive, &QPushButton::clicked, this, [this]()
-            {
-                //QMessageBox::information(this, "WIP", "This task isn't implemented yet.");
-                commandTask = "ReplaceArchive";
-                // ReplaceArchiveDialog();
-            });
+    {
+        //QMessageBox::information(this, "WIP", "This task isn't implemented yet.");
+        m_state->commandTask = "ReplaceArchive";
+        // ReplaceArchiveDialog();
+    });
 
     buttonExtractArchive->setMinimumWidth(200);
     buttonReplaceArchive->setMinimumWidth(200);
@@ -55,10 +53,10 @@ TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
     QLabel *bdat = new QLabel("BDAT", this);
     buttonDecryptBdat = new QPushButton("Decrypt Bdat", this);
     connect(buttonDecryptBdat, &QPushButton::clicked, this, [this]()
-            {
-                commandTask = "DecryptBdat";
-                // DecryptBdatDialog();
-            });
+    {
+        m_state->commandTask = "DecryptBdat";
+        // DecryptBdatDialog();
+    });
 
     buttonBdatCodeGen = new QPushButton("Bdat code generator", this);
 
@@ -70,7 +68,7 @@ TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
 
     buttonGenerateData = new QPushButton("Generate Data", this);
 
-    taskGridLayout ->addWidget(bdat,         2, 1);
+    taskGridLayout ->addWidget(bdat,               2, 1);
     taskGridLayout ->addWidget(buttonDecryptBdat,  3, 1);
     taskGridLayout ->addWidget(buttonBdatCodeGen,  4, 1);
     taskGridLayout ->addWidget(buttonBdat2Html,    5, 1);
@@ -98,13 +96,10 @@ TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
 
     QLabel *xb2only = new QLabel("Xenoblade 2 only", this);
     buttonCreateBlade= new QPushButton("Create Blade", this);
-    buttonCreateBlade->setEnabled(false);
 
     buttonReadSave = new QPushButton("Read Save", this);
-    buttonReadSave->setEnabled(false);
 
     buttonDecompressIraSave  = new QPushButton("Decompress Ira Save", this);
-    buttonDecompressIraSave->setEnabled(false);
 
     taskGridLayout->addWidget(xb2only, 2, 3);
     taskGridLayout->addWidget(buttonCreateBlade, 3, 3);
@@ -117,7 +112,6 @@ TaskWidget::TaskWidget(QStackedWidget *stackWidget, QWidget *parent)
 
     QLabel *xb1DEonly = new QLabel("Xenoblade DE only", this);
     buttonGenerateDropTables = new QPushButton("Generate Drop Tables", this);
-    buttonGenerateDropTables->setEnabled(false);
 
     buttonGenerateDropTables->setMinimumWidth(200);
 

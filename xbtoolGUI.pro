@@ -17,6 +17,7 @@ SOURCES += \
     widgets/taskwidget.cpp
 
 HEADERS += \
+    appstate.h \
     findarchive.h \
     jsonmanager.h \
     mainwindow.h \

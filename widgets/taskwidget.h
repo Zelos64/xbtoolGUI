@@ -23,35 +23,26 @@
 #include <QScrollBar>
 #include <QScreen>
 #include <QStackedWidget>
+#include "appstate.h"
 
 class TaskWidget : public QWidget
 {
     Q_OBJECT
 
 public:
-    TaskWidget(QStackedWidget *stackWidget, QWidget *parent = nullptr);
-
-    QStringList commandUser;
-    QString commandGame;
-    QString commandTask;
-    QString archiveName;
-    QString commandBDAT;
-    QString commandInput;
-    // This path work only because it's a debug build
-    QString programOGpath = QDir("../../../../Xenoforge-dependencies/XbTool").absoluteFilePath("XbTool.exe");
-
-    QString currentExplorerFolder;
+    TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent = nullptr);
 
     QFont bold;
     QFont italic;
     QFont bolditalic;
 
 private:
+    AppState *m_state;
     QStackedWidget *stack;
     QLabel *CSGedit;
     // void ExtractArchiveDialog();
-    void ReplaceArchiveDialog();
-    void DecryptBdatDialog();
+    // void ReplaceArchiveDialog();
+    // void DecryptBdatDialog();
     QPushButton *buttonXB1;
     QPushButton *buttonXB1DE;
     QPushButton *buttonXB2;
