@@ -41,8 +41,5 @@ private:
     // void ExtractArchiveDialog();
     void ReplaceArchiveDialog();
     void DecryptBdatDialog();
-
-private slots:
-    // void onHomeButtonClicked(QString);
 };
 #endif

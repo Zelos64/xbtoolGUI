@@ -25,9 +25,13 @@
 #include <QStackedWidget>
 #include "appstate.h"
 
+class QShowEvent;
 class TaskWidget : public QWidget
 {
     Q_OBJECT
+
+protected:
+    void showEvent(QShowEvent *event) override;
 
 public:
     TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent = nullptr);
@@ -40,6 +44,7 @@ private:
     AppState *m_state;
     QStackedWidget *stack;
     QLabel *CSGedit;
+    void applyGameState();
     // void ExtractArchiveDialog();
     // void ReplaceArchiveDialog();
     // void DecryptBdatDialog();
@@ -65,4 +70,4 @@ private:
     QPushButton *buttonGenerateDropTables;
 };
 
-#endif // TASKWIDGET_H
+#endif

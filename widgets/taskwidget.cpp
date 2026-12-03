@@ -9,8 +9,7 @@ TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *pa
     bolditalic.setItalic(true);
 
     QGridLayout *taskGridLayout = new QGridLayout(this);
-    // CSG mean Current Selected Game
-    CSGedit = new QLabel("Current selected game : ...", this);
+    CSGedit = new QLabel("Current selected game : ...", this); // CSG mean Current Selected Game
     taskGridLayout->addWidget(CSGedit, 0, 0);
 
     QPushButton *backToGameList = new QPushButton("Back");
@@ -123,4 +122,59 @@ TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *pa
     other->setFont(italic);
     xb2only->setFont(italic);
     xb1DEonly->setFont(italic);
+}
+
+void TaskWidget::showEvent(QShowEvent *event)
+{
+    QWidget::showEvent(event);
+    applyGameState();
+}
+
+void TaskWidget::applyGameState()
+{
+    // Archive
+    buttonExtractArchive->setEnabled(false);
+    buttonReplaceArchive->setEnabled(false);
+    // BDAT -> enabled by default
+    buttonDecryptBdat->setEnabled(true);
+    buttonBdatCodeGen->setEnabled(true);
+    buttonBdat2Html->setEnabled(true);
+    buttonBdat2Json->setEnabled(true);
+    buttonBdat2Psql->setEnabled(true);
+    buttonGenerateData->setEnabled(true);
+    // Miscellaneous -> enabled by default
+    buttonDescrambleScript->setEnabled(true);
+    buttonExtractWilay->setEnabled(true);
+    // Xenoblade 2 only
+    buttonCreateBlade->setEnabled(false);
+    buttonReadSave->setEnabled(false);
+    buttonDecompressIraSave->setEnabled(false);
+    // Xenoblade 1 DE only
+    buttonGenerateDropTables->setEnabled(false);
+
+    if (m_state->commandGame == "xb1") {
+        // Nothing more to activate currently, as far as idk which task is doable
+    }
+    else if (m_state->commandGame == "xb1de") {
+        buttonGenerateDropTables->setEnabled(true);
+    }
+    else if (m_state->commandGame == "xb2") {
+        buttonExtractArchive->setEnabled(true);
+        buttonReplaceArchive->setEnabled(true);
+        buttonCreateBlade->setEnabled(true);
+        buttonReadSave->setEnabled(true);
+        buttonDecompressIraSave->setEnabled(true);
+    }
+    else if (m_state->commandGame == "xb3") {
+        buttonExtractArchive->setEnabled(true);
+        buttonReplaceArchive->setEnabled(true);
+    }
+    else if (m_state->commandGame == "xbx") {
+        // Nothing more to activate currently, as far as idk which task is doable
+    }
+    else if (m_state->commandGame == "xbxde") {
+        buttonExtractArchive->setEnabled(true);
+        buttonReplaceArchive->setEnabled(true);
+    }
+    CSGedit->setText("Current selected game : " + m_state->fullGameName);
 }

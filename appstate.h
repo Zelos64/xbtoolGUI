@@ -13,8 +13,9 @@ struct AppState
     QString archiveName;
     QString commandBDAT;
     QString commandInput;
+    QString fullGameName;
     QString currentExplorerFolder;
     QString programOGpath = QDir("../../../../Xenoforge-dependencies/XbTool").absoluteFilePath("XbTool.exe"); // This path work only because it's a debug build
 };
 
-#endif // APPSTATE_H
+#endif

@@ -16,4 +16,4 @@ namespace FileUtils {
 bool selectArchivePair(QWidget *parent, QLineEdit *arhEdit, QLineEdit *ardEdit);
 bool selectOutputDirectory(QWidget *parent, QLineEdit *outputEdit);
 }
-#endif // FINDARCHIVE_H
+#endif

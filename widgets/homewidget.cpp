@@ -16,31 +16,40 @@ HomeWidget::HomeWidget(AppState *state, QStackedWidget *stackWidget, QWidget *pa
     connect(buttonXB1,   &QPushButton::clicked, this, [this]()
     {
         m_state->commandGame = "xb1";
+        m_state->fullGameName = buttonXB1->text();
         stack->setCurrentIndex(1);
     });
     connect(buttonXB1DE, &QPushButton::clicked, this, [this]()
     {
         m_state->commandGame = "xb1de";
+        m_state->fullGameName = buttonXB1DE->text();
         stack->setCurrentIndex(1);
     });
     connect(buttonXB2,   &QPushButton::clicked, this, [this]()
     {
         m_state->commandGame = "xb2";
+        m_state->fullGameName = buttonXB2->text();
+        m_state->archiveName = "bf2";
         stack->setCurrentIndex(1);
     });
     connect(buttonXB3,   &QPushButton::clicked, this, [this]()
     {
         m_state->commandGame = "xb3";
+        m_state->fullGameName = buttonXB3->text();
+        m_state->archiveName = "bf3";
         stack->setCurrentIndex(1);
     });
     connect(buttonXBX,   &QPushButton::clicked, this, [this]()
     {
         m_state->commandGame = "xbx";
+        m_state->fullGameName = buttonXBX->text();
         stack->setCurrentIndex(1);
     });
     connect(buttonXBXDE, &QPushButton::clicked, this, [this]()
     {
         m_state->commandGame = "xbxde";
+        m_state->fullGameName = buttonXBXDE->text();
+        m_state->archiveName = "sts";
         stack->setCurrentIndex(1);
     });
 
@@ -59,9 +68,3 @@ HomeWidget::HomeWidget(AppState *state, QStackedWidget *stackWidget, QWidget *pa
     gridLayout->addWidget(buttonXBX,        3, 0);
     gridLayout->addWidget(buttonXBXDE,      3, 1);
 }
-
-// void HomeWidget::onHomeButtonClicked(QString commandGame)
-// {
-//     // CSGedit->setText("Current selected game : " + commandGame);
-//     // stack->setCurrentIndex(1);
-// }

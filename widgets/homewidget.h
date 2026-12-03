@@ -41,9 +41,6 @@ private:
     QPushButton *buttonXB3;
     QPushButton *buttonXBX;
     QPushButton *buttonXBXDE;
-
-private slots:
-    // void onHomeButtonClicked(QString);
 };
 
-#endif // HOMEWIDGET_H
+#endif
