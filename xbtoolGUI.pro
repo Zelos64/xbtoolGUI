@@ -9,8 +9,6 @@ CONFIG += c++17
 # DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    findarchive.cpp \
-    jsonmanager.cpp \
     main.cpp \
     mainwindow.cpp \
     widgets/homewidget.cpp \
@@ -18,8 +16,6 @@ SOURCES += \
 
 HEADERS += \
     appstate.h \
-    findarchive.h \
-    jsonmanager.h \
     mainwindow.h \
     widgets/homewidget.h \
     widgets/taskwidget.h

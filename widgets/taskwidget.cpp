@@ -1,7 +1,8 @@
 #include "taskwidget.h"
 
-TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent)
-    : QWidget(parent), m_state(state), stack(stackWidget) {
+TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent):
+    QWidget(parent), m_state(state), stack(stackWidget)
+{
     bold.setBold(true);
     italic.setItalic(true);
     bolditalic.setBold(true);
