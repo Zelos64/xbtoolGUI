@@ -11,12 +11,14 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
+    taskrunner.cpp \
     widgets/homewidget.cpp \
     widgets/taskwidget.cpp
 
 HEADERS += \
     appstate.h \
     mainwindow.h \
+    taskrunner.h \
     widgets/homewidget.h \
     widgets/taskwidget.h
 

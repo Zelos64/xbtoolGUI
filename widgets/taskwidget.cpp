@@ -1,5 +1,11 @@
 #include "taskwidget.h"
 
+#include <QEvent>
+#include <QGridLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QStackedWidget>
+
 TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent):
     QWidget(parent), m_state(state), stack(stackWidget)
 {

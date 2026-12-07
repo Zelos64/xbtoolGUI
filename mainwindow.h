@@ -2,28 +2,10 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QApplication>
-#include <QWidget>
-#include <Qt>
-#include <QStackedLayout>
-#include <QGridLayout>
-#include <QPushButton>
-#include <QLabel>
-#include <QDialog>
-#include <QLineEdit>
-#include <QFileDialog>
-#include <QDir>
-#include <QMessageBox>
-#include <QStandardPaths>
-#include <QDebug>
-#include <QProcess>
-#include <QProgressBar>
-#include <QPlainTextEdit>
-#include <QRegularExpression>
-#include <QScrollBar>
-#include <QScreen>
-#include <QStackedWidget>
+
 #include "appstate.h"
+
+class QStackedWidget;
 
 class MainWindow : public QMainWindow
 {

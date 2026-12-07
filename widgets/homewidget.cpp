@@ -1,5 +1,10 @@
 #include "homewidget.h"
 
+#include <QGridLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QStackedWidget>
+
 HomeWidget::HomeWidget(AppState *state, QStackedWidget *stackWidget, QWidget *parent)
     : QWidget(parent), m_state(state), stack(stackWidget)
 {

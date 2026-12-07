@@ -1,29 +1,14 @@
 #ifndef TASKWIDGET_H
 #define TASKWIDGET_H
 
-#include <QMainWindow>
-#include <QApplication>
+#include <QFont>
 #include <QWidget>
-#include <Qt>
-#include <QStackedLayout>
-#include <QGridLayout>
-#include <QPushButton>
-#include <QLabel>
-#include <QDialog>
-#include <QLineEdit>
-#include <QFileDialog>
-#include <QDir>
-#include <QMessageBox>
-#include <QStandardPaths>
-#include <QDebug>
-#include <QProcess>
-#include <QProgressBar>
-#include <QPlainTextEdit>
-#include <QRegularExpression>
-#include <QScrollBar>
-#include <QScreen>
-#include <QStackedWidget>
+
 #include "appstate.h"
+
+class QLabel;
+class QPushButton;
+class QStackedWidget;
 
 class QShowEvent;
 class TaskWidget : public QWidget
