@@ -1,4 +1,6 @@
 #include "taskwidget.h"
+#include "taskdialog.h"
+#include "optionwidget.h"
 
 #include <QEvent>
 #include <QGridLayout>
@@ -38,16 +40,16 @@ TaskWidget::TaskWidget(AppState *state, QStackedWidget *stackWidget, QWidget *pa
 
     buttonReplaceArchive = new QPushButton("Replace Archive", this);
     connect(buttonReplaceArchive, &QPushButton::clicked, this, [this]() {
-        // QMessageBox::information(this, "WIP", "This task isn't implemented
-        // yet.");
         m_state->commandTask = "ReplaceArchive";
-        // ReplaceArchiveDialog();
+        TaskDialog dialog(m_state, this);
+        dialog.exec();
     });
 
     buttonDecryptBdat = new QPushButton("Decrypt Bdat", this);
     connect(buttonDecryptBdat, &QPushButton::clicked, this, [this]() {
         m_state->commandTask = "DecryptBdat";
-        // DecryptBdatDialog();
+        TaskDialog dialog(m_state, this);
+        dialog.exec();
     });
     buttonBdatCodeGen = new QPushButton("Bdat code generator", this);
     buttonBdat2Html = new QPushButton("Bdat to HTML", this);

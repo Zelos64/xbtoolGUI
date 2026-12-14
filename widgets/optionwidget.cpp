@@ -1,15 +1,20 @@
+#include "../appstate.h"
 #include "optionwidget.h"
+
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QLayout>
+#include <QFileDialog>
+#include <QStandardPaths>
+#include <QMessageBox>
 
 OptionWidget::OptionWidget(QWidget *parent)
     : QWidget(parent)
 {
 }
 
-OptionWidget *OptionWidget::SelectArchive(QWidget *parent)
+OptionWidget *OptionWidget::SelectArchive(AppState *state, QWidget *parent)
 {
     OptionWidget *option = new OptionWidget(parent);
     QLabel *arhlabel = new QLabel("ARH path:");
@@ -26,16 +31,50 @@ OptionWidget *OptionWidget::SelectArchive(QWidget *parent)
     ardPathEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     buttonArchiveBrowse->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
+    connect(buttonArchiveBrowse, &QPushButton::clicked, option, [=]()
+    {
+        QFileDialog fileDialog(option);
+        fileDialog.setWindowTitle("Add the .ard / .arh path");
+        fileDialog.setViewMode(QFileDialog::Detail);
+        fileDialog.setFileMode(QFileDialog::ExistingFile);
+        fileDialog.setAcceptMode(QFileDialog::AcceptOpen);
+        fileDialog.setNameFilters({"Archives (*.ard *.arh)"});
+        fileDialog.setDirectory(QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
+
+        if (fileDialog.exec() != QDialog::Accepted) return;
+        QStringList files = fileDialog.selectedFiles();
+        if (files.isEmpty()) return;
+
+        QString inputArchive = files.first();
+        QFileInfo fileInfo(inputArchive); // Get file infos from the selection
+        QString baseName = fileInfo.baseName();
+        QString absolutePath = fileInfo.absolutePath(); // "/home/user/Documents"
+        QString arh = QDir(absolutePath).filePath(baseName + ".arh");
+        QString ard = QDir(absolutePath).filePath(baseName + ".ard");
+
+        if (inputArchive.isEmpty()) {
+            QMessageBox::warning(parent, "Missing files", "No file selected");
+        } else if (!QFileInfo::exists(arh) && QFileInfo::exists(ard)) {
+            QMessageBox::warning(parent, "Missing file", ".arh missing");
+        } else if (QFileInfo::exists(arh) && !QFileInfo::exists(ard)) {
+            QMessageBox::warning(parent, "Missing file", ".ard missing");
+        } else if (QFileInfo::exists(arh) && QFileInfo::exists(ard)) {
+            state->currentExplorerDir = absolutePath;
+            arhPathEdit->setText(arh);
+            ardPathEdit->setText(ard);
+        }
+    });
+
     QGridLayout *gridDialog = new QGridLayout(option);
     gridDialog->addWidget(arhlabel, 0, 0);
     gridDialog->addWidget(ardlabel, 1, 0);
     gridDialog->addWidget(arhPathEdit, 0, 1, 1, 4);
     gridDialog->addWidget(ardPathEdit, 1, 1, 1, 4);
-    gridDialog->addWidget(buttonArchiveBrowse, 0, 2, 2, 4);
+    gridDialog->addWidget(buttonArchiveBrowse, 0, 5, 2, 2);
     return option;
 }
 
-OptionWidget *OptionWidget::SelectBDAT(QWidget *parent)
+OptionWidget *OptionWidget::SelectBDAT(AppState *state, QWidget *parent)
 {
     OptionWidget *option = new OptionWidget(parent);
     QLabel *inputBdatLabel = new QLabel("Input BDAT directory :");
@@ -47,6 +86,8 @@ OptionWidget *OptionWidget::SelectBDAT(QWidget *parent)
     inputBdatEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     inputBdatBrowse->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
+
+
     QHBoxLayout *horizontalLayout = new QHBoxLayout(option);
     horizontalLayout->addWidget(inputBdatLabel);
     horizontalLayout->addWidget(inputBdatEdit);
@@ -54,7 +95,7 @@ OptionWidget *OptionWidget::SelectBDAT(QWidget *parent)
     return option;
 }
 
-OptionWidget *OptionWidget::SelectInput(QWidget *parent)
+OptionWidget *OptionWidget::SelectInput(AppState *state, QWidget *parent)
 {
     OptionWidget *option = new OptionWidget(parent);
     QLabel *inputFileLabel = new QLabel("Input file :");
@@ -69,7 +110,7 @@ OptionWidget *OptionWidget::SelectInput(QWidget *parent)
     return option;
 }
 
-OptionWidget *OptionWidget::SelectOutput(QWidget *parent)
+OptionWidget *OptionWidget::SelectOutput(AppState *state, QWidget *parent)
 {
     OptionWidget *option = new OptionWidget(parent);
     QLabel *outputArchiveLabel = new QLabel("Output directory :");
@@ -88,7 +129,7 @@ OptionWidget *OptionWidget::SelectOutput(QWidget *parent)
     return option;
 }
 
-OptionWidget *OptionWidget::SelectFilter(QWidget *parent)
+OptionWidget *OptionWidget::SelectFilter(AppState *state, QWidget *parent)
 {
     return new OptionWidget(parent);
 }

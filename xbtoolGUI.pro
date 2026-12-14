@@ -13,6 +13,7 @@ SOURCES += \
     mainwindow.cpp \
     widgets/homewidget.cpp \
     widgets/optionwidget.cpp \
+    widgets/processdialog.cpp \
     widgets/taskdialog.cpp \
     widgets/taskwidget.cpp
 
@@ -21,6 +22,7 @@ HEADERS += \
     mainwindow.h \
     widgets/homewidget.h \
     widgets/optionwidget.h \
+    widgets/processdialog.h \
     widgets/taskdialog.h \
     widgets/taskwidget.h
 

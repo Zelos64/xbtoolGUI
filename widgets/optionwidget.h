@@ -3,6 +3,8 @@
 
 #include <QWidget>
 
+struct AppState;
+
 class OptionWidget : public QWidget
 {
     Q_OBJECT
@@ -10,11 +12,11 @@ class OptionWidget : public QWidget
 public:
     explicit OptionWidget(QWidget *parent = nullptr);
 
-    static OptionWidget *SelectArchive(QWidget * parent = nullptr);
-    static OptionWidget *SelectBDAT(QWidget * parent = nullptr);
-    static OptionWidget *SelectInput(QWidget * parent = nullptr);
-    static OptionWidget *SelectOutput(QWidget * parent = nullptr);
-    static OptionWidget *SelectFilter(QWidget * parent = nullptr);
+    static OptionWidget *SelectArchive(AppState *state, QWidget *parent = nullptr);
+    static OptionWidget *SelectBDAT(AppState *state, QWidget *parent = nullptr);
+    static OptionWidget *SelectInput(AppState *state, QWidget *parent = nullptr);
+    static OptionWidget *SelectOutput(AppState *state, QWidget *parent = nullptr);
+    static OptionWidget *SelectFilter(AppState *state, QWidget *parent = nullptr);
 
 };
 
